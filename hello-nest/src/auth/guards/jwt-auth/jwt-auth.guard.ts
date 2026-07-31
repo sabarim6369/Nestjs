@@ -1,5 +1,9 @@
 //npm g guard auth
 
+//for a better structure 
+//nest g guard auth/guards/jwt-auth
+//nest g guard auth/guards/roles
+
 
 
 
