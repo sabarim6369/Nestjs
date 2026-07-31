@@ -27,4 +27,7 @@ export class ProductsService {
   remove(id: number) {
     return `This action removes a #${id} product`;
   }
+  search(query: string) {
+    return `This action searches for products with query ${query}`;
+  }
 }

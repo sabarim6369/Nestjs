@@ -1,4 +1,13 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, Query } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  Delete,
+  Query,
+} from '@nestjs/common';
 import { ProductsService } from './products.service';
 import { CreateProductDto } from './dto/create-product.dto';
 import { UpdateProductDto } from './dto/update-product.dto';
@@ -14,15 +23,17 @@ export class ProductsController {
 
   @Get()
   findAll(@Query('category') category?: string) {
-    if(category) {
+    if (category) {
       return this.productsService.findAllByCategory(category);
     }
     return this.productsService.findAll();
   }
-  // @Get()
-  // findAllusingquery(@Query('category')category:string){
-  //   return category
-  // }
+
+  @Get('search')
+  search(@Query('q') query: string) {
+    return this.productsService.search(query);
+  }
+
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.productsService.findOne(+id);
