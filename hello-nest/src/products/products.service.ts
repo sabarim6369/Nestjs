@@ -12,6 +12,10 @@ export class ProductsService {
     return `This action returns all products`;
   }
 
+  findAllByCategory(category: string) {
+    return `This action returns all products in category ${category}`;
+  }
+
   findOne(id: number) {
     return `This action returns a #${id} product`;
   }

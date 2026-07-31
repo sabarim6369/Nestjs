@@ -13,13 +13,16 @@ export class ProductsController {
   }
 
   @Get()
-  findAll() {
+  findAll(@Query('category') category?: string) {
+    if(category) {
+      return this.productsService.findAllByCategory(category);
+    }
     return this.productsService.findAll();
   }
-  @Get()
-  findAllusingquery(@Query('category')category:string){
-    return category
-  }
+  // @Get()
+  // findAllusingquery(@Query('category')category:string){
+  //   return category
+  // }
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.productsService.findOne(+id);
